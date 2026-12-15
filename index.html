@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Red Leaf Studio</title>
-<meta name="claude:search" content="Landing page for a small agency with three services: custom automation of one business task at a time, WhatsApp marketing with a working sample chat that asks for a requirement and sends it on WhatsApp, and websites. A sample website builds itself on screen. Visitors see four sample tasks, a WhatsApp-style chat that opens with a festival greeting from the studio, how the work runs, short answers to common questions, and a form that writes an enquiry. Black background with orange, purple and green glows. It opens with a design-tool cursor drawing a selection box, glowing lines with light running along them, and a small red leaf logo that drops in at the end of the name.">
+<meta name="claude:search" content="Landing page for a small agency with three services: custom automation of one business task at a time, WhatsApp marketing with a working sample chat that asks for a requirement and sends it on WhatsApp, and websites. A sample website builds itself on screen. Visitors see four sample tasks, a WhatsApp-style chat that opens with a festival greeting from the studio and can book a sample ticket with a booking number and QR code, how the work runs, short answers to common questions, and a form that writes an enquiry. Black background with orange, purple and green glows. It opens with a design-tool cursor drawing a selection box, glowing lines with light running along them, and a small red leaf logo that drops in at the end of the name.">
 <meta name="description" content="Three services: custom automation for your daily work, marketing messages for your customers, and your website.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-30 0 260 260'%3E%3Cpath fill='%23f0402c' d='M100 200C88 216 40 214 18 176C-6 132 30 92 66 62C84 47 94 30 100 0C106 30 116 47 134 62C170 92 206 132 182 176C160 214 112 216 100 200Z'/%3E%3Cpath d='M100 60V200C100 225 104 240 116 254' fill='none' stroke='%23a3200f' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,19 @@ footer{padding:clamp(40px,6vw,80px) max(5vw,16px) 34px;text-align:center}
 @media(max-width:600px){.frame{padding:8px}.logo{font-size:22px;white-space:nowrap}}
 @media(prefers-reduced-motion:no-preference){#flow li{animation:in .35s backwards}@keyframes in{from{transform:translateY(8px)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.tk{padding:5px;width:84%}
+.tkt{border-radius:9px;overflow:hidden;background:#fff;color:#111b21}
+.th{display:flex;align-items:center;gap:7px;padding:10px 12px;background:linear-gradient(97deg,#cc4c1d,#7d2b0e);color:#fff}.th .lf{width:15px;height:20px}.th b{font:700 15px "Space Grotesk",sans-serif}.th span{margin-left:auto;font-size:13px;opacity:.85}
+.tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:12px}.tb small,.tf small{display:block;font-size:13px;color:#667781}.tb b{font-size:15px;overflow-wrap:anywhere}
+.tf{position:relative;display:flex;align-items:center;gap:12px;padding:12px;border-top:2px dashed #d1d7db}
+.tf::before,.tf::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:#202c33}.tf::before{left:-8px}.tf::after{right:-8px}
+.qr{width:72px;flex:none}.qr svg{display:block;width:100%;height:auto}.no{display:block;font:700 19px "Space Grotesk",sans-serif;color:#cc4c1d}
+@media(prefers-reduced-motion:no-preference){
+.tk{animation:tkin .7s cubic-bezier(.3,1.4,.5,1) backwards}@keyframes tkin{from{transform:translateY(30px) rotate(-4deg) scale(.8);opacity:0}}
+.tkt{position:relative}.tkt::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff99 50%,transparent 65%);transform:translateX(-110%);animation:tshine 1.2s .6s ease-out;pointer-events:none}@keyframes tshine{to{transform:translateX(110%)}}
+.no{animation:ttl .8s .4s cubic-bezier(.2,.9,.2,1) backwards}
+}
+
 #gpick{justify-content:center;margin:0 0 16px}
 .gm{padding:4px 4px 6px;width:84%}.gm .gimg{border-radius:7px;overflow:hidden}.gm svg{display:block;width:100%;height:auto}.gm p{padding:7px 6px 0}.gm .tm{margin-right:6px}
 @media(prefers-reduced-motion:no-preference){
@@ -390,16 +403,41 @@ const ask = (id, list) => new Promise(ok => { const box = document.createElement
 const typeIn = async (id, text) => { const m = $('wmsg'); m.placeholder = ''; for (let i = 1; i <= text.length; i++) { if (id !== run) return; m.value = text.slice(0, i); await wait(110); } await wait(250); m.value = ''; m.placeholder = 'Choose an option above'; add('out', text); };
 const nameIn = id => new Promise(ok => { const m = $('wmsg'), s = $('wsend'); m.disabled = s.disabled = false; m.placeholder = 'Type your name'; if (matchMedia('(pointer:fine)').matches) m.focus({ preventScroll: true });
   $('wform').onsubmit = e => { e.preventDefault(); const v = m.value.trim(); if (!v || id !== run) return; m.value = ''; m.disabled = s.disabled = true; m.placeholder = 'Choose an option above'; add('out', v); ok(v); }; });
+/* sample ticket booking inside the chat */
+const qr = seed => { let x = seed, c = ''; const R = () => (x = (x * 9301 + 49297) % 233280) / 233280; const fin = (a, b) => `<path d="M${a} ${b}h7v7h-7zM${a + 1} ${b + 1}v5h5v-5zM${a + 2} ${b + 2}h3v3h-3z" fill-rule="evenodd"/>`;
+  for (let i = 0; i < 21; i++) for (let j = 0; j < 21; j++) { if ((i < 8 && j < 8) || (i < 8 && j > 12) || (i > 12 && j < 8)) continue; if (R() > .52) c += `M${j} ${i}h1v1h-1z`; }
+  return `<svg viewBox="-1 -1 23 23" aria-hidden="true"><rect x="-1" y="-1" width="23" height="23" fill="#fff"/><g fill="#111b21">${fin(0, 0)}${fin(14, 0)}${fin(0, 14)}<path d="${c}"/></g></svg>`; };
+const dayName = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); };
+const booking = async id => {
+  if (!await bot(id, 'This is a sample booking bot, the kind we build for your business. Which day would you like?')) return;
+  const day = await ask(id, [dayName(0), dayName(1), dayName(2)]);
+  if (!await bot(id, 'Which time suits you?')) return; const time = await ask(id, ['11:00 am', '3:00 pm', '7:00 pm']);
+  if (!await bot(id, 'How many people?')) return; const ppl = await ask(id, ['1', '2', '3', '4']);
+  if (!await bot(id, 'Please type the name for the ticket.')) return; const name = await nameIn(id);
+  if (!await bot(id, 'Booking your ticket…')) return;
+  const n = 1000 + Math.floor(Math.random() * 9000), no = 'RLS-' + n;
+  chat.insertAdjacentHTML('beforeend', `<div class="m in tk"><div class="tkt"><div class="th"><svg class="lf" aria-hidden="true"><use href="#leaf"/></svg><b>Red Leaf Studio</b><span>Sample ticket</span></div>
+    <div class="tb"><div><small>Name</small><b>${esc(name)}</b></div><div><small>People</small><b>${esc(ppl)}</b></div><div><small>Date</small><b>${esc(day)}</b></div><div><small>Time</small><b>${esc(time)}</b></div></div>
+    <div class="tf"><div class="qr">${qr(n)}</div><div><small>Booking number</small><b class="no">#${no}</b><small>Show this at the entry</small></div></div></div><span class="tm">${now()}</span></div>`); end();
+  if (!await bot(id, `Done, ${name}! Your ticket is booked. We will send you a reminder one day before.`)) return;
+  if (!await bot(id, 'Want this for your business? Bookings, tickets and reminders, all on WhatsApp.')) return;
+  const ask2 = `Hello! My name is ${name}.\nI tried the ticket booking demo on your website.\nI want bookings and tickets on WhatsApp for my business.\nI would like to see a free demo.`;
+  const box = document.createElement('div'); box.className = 'ops';
+  box.innerHTML = `<a target="_blank" rel="noopener" href="https://wa.me/${AGENCY.whatsapp}?text=${encodeURIComponent(ask2)}">Yes, send on WhatsApp</a><button type="button">Start again</button>`;
+  box.querySelector('button').onclick = talk; chat.append(box); end();
+};
+
 const talk = async () => {
   const id = ++run; $('wform').onsubmit = e => e.preventDefault(); chat.innerHTML = gHTML() + '<span class="day">Today</span>'; $('wmsg').disabled = $('wsend').disabled = true; $('wmsg').value = ''; $('wmsg').placeholder = 'Choose an option above';
   await wait(400); await typeIn(id, 'Hello');
-  if (!await bot(id, 'Hi! Welcome to Red Leaf Studio. What can we help you with?')) return;
-  const need = await ask(id, Object.keys(FLOW)); const [[k1, q1, o1], [k2, q2, o2]] = FLOW[need];
+  if (!await bot(id, 'Hi! Welcome to Red Leaf Studio. What can we help you with? You can also try booking a sample ticket.')) return;
+  const need = await ask(id, [...Object.keys(FLOW), 'Book a ticket']); if (need === 'Book a ticket') return booking(id);
+  const [[k1, q1, o1], [k2, q2, o2]] = FLOW[need]; const no = 'RLS-' + (1000 + Math.floor(Math.random() * 9000));
   if (!await bot(id, q1)) return; const a1 = await ask(id, o1);
   if (!await bot(id, q2)) return; const a2 = await ask(id, o2);
   if (!await bot(id, 'Got it. What is your name?')) return; const name = await nameIn(id);
-  const req = `Hello! My name is ${name}.\nI need: ${need}\n${k1}: ${a1}\n${k2}: ${a2}\nI would like to see a free demo.`;
-  if (!await bot(id, `Thanks, ${name}! Here is your requirement:\n\n${need}\n${k1}: ${a1}\n${k2}: ${a2}\n\nSend it to us on WhatsApp, and we will reply with a free demo.`)) return;
+  const req = `Hello! My name is ${name}.\nRequest number: #${no}\nI need: ${need}\n${k1}: ${a1}\n${k2}: ${a2}\nI would like to see a free demo.`;
+  if (!await bot(id, `Thanks, ${name}! Your request number is #${no}.\n\n${need}\n${k1}: ${a1}\n${k2}: ${a2}\n\nSend it to us on WhatsApp, and we will reply with a free demo.`)) return;
   const box = document.createElement('div'); box.className = 'ops';
   box.innerHTML = `<a target="_blank" rel="noopener" href="https://wa.me/${AGENCY.whatsapp}?text=${encodeURIComponent(req)}">Send on WhatsApp</a><button type="button">Start again</button>`;
   box.querySelector('button').onclick = talk; chat.append(box); end();
