@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Red Leaf Studio</title>
-<meta name="claude:search" content="Landing page for a small agency with three services: custom automation of one business task at a time, WhatsApp marketing with a working sample chat that asks for a requirement and sends it on WhatsApp, and websites. A sample website builds itself on screen. Visitors see four sample tasks, a WhatsApp-style chat that opens with a festival greeting from the studio and can book a sample ticket with a booking number and QR code, how the work runs, short answers to common questions, and a form that writes an enquiry. Black background with orange, purple and green glows. It opens with a design-tool cursor drawing a selection box, glowing lines with light running along them, and a small red leaf logo that drops in at the end of the name.">
+<meta name="claude:search" content="Landing page for a small agency with three services: custom automation of one business task at a time, WhatsApp marketing with a working sample chat that asks for a requirement and sends it on WhatsApp, and websites. A sample website builds itself on screen. Visitors see four sample tasks, a WhatsApp-style chat that opens with a festival greeting from the studio can book a sample ticket with a booking number and QR code, and ends each requirement with a Red Leaf Studio ticket, how the work runs, short answers to common questions, and a form that writes an enquiry. Black background with orange, purple and green glows. It opens with a design-tool cursor drawing a selection box, glowing lines with light running along them, and a small red leaf logo that drops in at the end of the name.">
 <meta name="description" content="Three services: custom automation for your daily work, marketing messages for your customers, and your website.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-30 0 260 260'%3E%3Cpath fill='%23f0402c' d='M100 200C88 216 40 214 18 176C-6 132 30 92 66 62C84 47 94 30 100 0C106 30 116 47 134 62C170 92 206 132 182 176C160 214 112 216 100 200Z'/%3E%3Cpath d='M100 60V200C100 225 104 240 116 254' fill='none' stroke='%23a3200f' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -432,14 +432,18 @@ const booking = async id => {
 const talk = async () => {
   const id = ++run; $('wform').onsubmit = e => e.preventDefault(); chat.innerHTML = gHTML() + '<span class="day">Today</span>'; $('wmsg').disabled = $('wsend').disabled = true; $('wmsg').value = ''; $('wmsg').placeholder = 'Choose an option above';
   await wait(400); await typeIn(id, 'Hello');
-  if (!await bot(id, 'Hi! Welcome to Red Leaf Studio. What can we help you with? You can also try booking a sample ticket.')) return;
+  if (!await bot(id, 'Hi! Welcome to Red Leaf Studio. What can we help you with? We also build ticket booking on WhatsApp: tap Book a ticket to try it.')) return;
   const need = await ask(id, [...Object.keys(FLOW), 'Book a ticket']); if (need === 'Book a ticket') return booking(id);
   const [[k1, q1, o1], [k2, q2, o2]] = FLOW[need]; const no = 'RLS-' + (1000 + Math.floor(Math.random() * 9000));
   if (!await bot(id, q1)) return; const a1 = await ask(id, o1);
   if (!await bot(id, q2)) return; const a2 = await ask(id, o2);
   if (!await bot(id, 'Got it. What is your name?')) return; const name = await nameIn(id);
   const req = `Hello! My name is ${name}.\nRequest number: #${no}\nI need: ${need}\n${k1}: ${a1}\n${k2}: ${a2}\nI would like to see a free demo.`;
-  if (!await bot(id, `Thanks, ${name}! Your request number is #${no}.\n\n${need}\n${k1}: ${a1}\n${k2}: ${a2}\n\nSend it to us on WhatsApp, and we will reply with a free demo.`)) return;
+  if (!await bot(id, `Thanks, ${name}! Here is your ticket.`)) return;
+  chat.insertAdjacentHTML('beforeend', `<div class="m in tk"><div class="tkt"><div class="th"><svg class="lf" aria-hidden="true"><use href="#leaf"/></svg><b>Red Leaf Studio</b><span>Requirement ticket</span></div>
+    <div class="tb"><div><small>Name</small><b>${esc(name)}</b></div><div><small>Service</small><b>${esc(need)}</b></div><div><small>${esc(k1)}</small><b>${esc(a1)}</b></div><div><small>${esc(k2)}</small><b>${esc(a2)}</b></div></div>
+    <div class="tf"><div class="qr">${qr(+no.slice(4))}</div><div><small>Ticket number</small><b class="no">#${no}</b><small>Status: Open</small></div></div></div><span class="tm">${now()}</span></div>`); end();
+  if (!await bot(id, 'Send it to us on WhatsApp, and we will reply with a free demo.')) return;
   const box = document.createElement('div'); box.className = 'ops';
   box.innerHTML = `<a target="_blank" rel="noopener" href="https://wa.me/${AGENCY.whatsapp}?text=${encodeURIComponent(req)}">Send on WhatsApp</a><button type="button">Start again</button>`;
   box.querySelector('button').onclick = talk; chat.append(box); end();
