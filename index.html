@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Red Leaf Studio</title>
-<meta name="claude:search" content="Landing page for a small agency with three services: custom automation of one business task at a time, WhatsApp marketing with a working sample chat that asks for a requirement and sends it on WhatsApp, and websites. A sample website builds itself on screen. Visitors see four sample tasks, a WhatsApp-style chat, how the work runs, short answers to common questions, and a form that writes an enquiry. Black background with orange, purple and green glows. It opens with a design-tool cursor drawing a selection box, glowing lines with light running along them, and a small red leaf logo that drops in at the end of the name.">
+<meta name="claude:search" content="Landing page for a small agency with three services: custom automation of one business task at a time, WhatsApp marketing with a working sample chat that asks for a requirement and sends it on WhatsApp, and websites. A sample website builds itself on screen. Visitors see four sample tasks, a WhatsApp-style chat that opens with a festival greeting from the studio, how the work runs, short answers to common questions, and a form that writes an enquiry. Black background with orange, purple and green glows. It opens with a design-tool cursor drawing a selection box, glowing lines with light running along them, and a small red leaf logo that drops in at the end of the name.">
 <meta name="description" content="Three services: custom automation for your daily work, marketing messages for your customers, and your website.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-30 0 260 260'%3E%3Cpath fill='%23f0402c' d='M100 200C88 216 40 214 18 176C-6 132 30 92 66 62C84 47 94 30 100 0C106 30 116 47 134 62C170 92 206 132 182 176C160 214 112 216 100 200Z'/%3E%3Cpath d='M100 60V200C100 225 104 240 116 254' fill='none' stroke='%23a3200f' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,21 @@ footer{padding:clamp(40px,6vw,80px) max(5vw,16px) 34px;text-align:center}
 @media(max-width:600px){.frame{padding:8px}.logo{font-size:22px;white-space:nowrap}}
 @media(prefers-reduced-motion:no-preference){#flow li{animation:in .35s backwards}@keyframes in{from{transform:translateY(8px)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#gpick{justify-content:center;margin:0 0 16px}
+.gm{padding:4px 4px 6px;width:84%}.gm .gimg{border-radius:7px;overflow:hidden}.gm svg{display:block;width:100%;height:auto}.gm p{padding:7px 6px 0}.gm .tm{margin-right:6px}
+@media(prefers-reduced-motion:no-preference){
+.gm.swap .gimg{animation:card .6s cubic-bezier(.3,1.5,.5,1)}
+.gm .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick .45s ease-in-out infinite alternate}
+.gm .halo{animation:halo 1.6s ease-in-out infinite alternate}
+.gm .tw{animation:tw 1.8s ease-in-out infinite alternate}
+.gm .sw{animation:sw 3s ease-in-out infinite alternate}
+.gm .star{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
+.gm .snow{animation:snow 7s linear infinite}@keyframes snow{from{transform:translateY(-40px)}to{transform:translateY(330px)}}
+.gm .fw{transform-box:fill-box;transform-origin:center;animation:fw 2.6s ease-out infinite}@keyframes fw{0%{transform:scale(.1);opacity:0}12%{opacity:1}100%{transform:scale(1.05);opacity:0}}
+.gm .rg{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
+.gm .ttl{animation:ttl 1s .2s cubic-bezier(.2,.9,.2,1) backwards}@keyframes ttl{from{transform:translateY(16px);opacity:0}}
+}
+
 #wires-m{display:none;position:absolute;z-index:-1;inset:0;width:100%;height:100%}
 @media(max-width:700px){#wires{display:none}#wires-m{display:block}}
 .reveal{animation:none}
@@ -243,7 +258,7 @@ details[open] p{animation:rise .45s ease-out}
 <section class="band fest" id="marketing"><div class="in fgrid">
   <div><span class="sel tag">2. Marketing</span><h2>We talk to your customers on WhatsApp</h2><p class="lead">Greetings, offers and instant replies, in a chat like this one. Try ours: it is how we take your requirement.</p>
     <ol class="mini"><li><b>We make it</b>One message for your festival, offer or reminder.</li><li><b>You say yes or no</b>You see the final version before anyone else does.</li><li><b>Yes, it goes out. No, it doesn’t.</b>Nothing is sent without your approval.</li></ol></div>
-  <div><div class="phone" id="phone"><div class="wa">
+  <div><div class="pick" id="gpick" role="group" aria-label="Sample greeting"></div><div class="phone" id="phone"><div class="wa">
     <div class="wah"><span class="av"><svg class="lf" aria-hidden="true"><use href="#leaf"/></svg></span><div><b>Red Leaf Studio</b><small id="wst">online</small></div><button type="button" id="again" class="re">Start again</button></div>
     <div class="wab" id="chat" role="log" aria-live="polite" aria-label="Sample chat"></div>
     <form class="wac" id="wform"><input id="wmsg" maxlength="60" autocomplete="off" aria-label="Message" placeholder="Choose an option above" disabled><button id="wsend" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5 3.01 10 15 12 3.01 14z" fill="currentColor"/></svg></button></form>
@@ -344,6 +359,27 @@ const FLOW = {
 const chat = $('chat'), esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tick = '<svg viewBox="0 0 18 11" aria-label="Read"><path d="M1 6l3 3 6-7M7 8l1 1 6-7" fill="none" stroke="#53bdeb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const now = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+/* festival greetings from the studio, shown as yesterday's message */
+const brand = `<g transform="translate(12 12)"><rect width="140" height="30" rx="15" fill="#000" opacity=".4"/><svg x="10" y="5" width="15" height="20"><use href="#leaf"/></svg><text x="32" y="20" font-family="Manrope,sans-serif" font-weight="700" font-size="13" fill="#fff">Red Leaf Studio</text></g>`;
+const ttl = (t, y, z = 42, c = '#fff') => `<text class="ttl" x="200" y="${y}" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="${z}" fill="${c}">${t}</text>`;
+const sky = (id, a, b) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="300" fill="url(#${id})"/>`;
+const twk = (pts, c = '#fff') => pts.map(([x, y], i) => `<circle class="tw" style="animation-delay:-${i * .37}s" cx="${x}" cy="${y}" r="2" fill="${c}"/>`).join('');
+const diya = (x, y, z) => `<g transform="translate(${x} ${y}) scale(${z})"><circle class="halo" cy="-34" r="46" fill="#ffb347" opacity=".25"/><g class="fl"><path d="M0-62q20 26 0 44q-20-18 0-44z" fill="#ffd166"/><path d="M0-44q9 14 0 24q-9-10 0-24z" fill="#fff6dc"/></g><path d="M-46-18h92q-8 34-46 34t-46-34z" fill="#c9481c"/><path d="M-46-18h92l-3 9h-86z" fill="#ff9a5c"/><path d="M8 15q32-4 38-33h-14q-6 26-24 33z" fill="#8a2c0d"/></g>`;
+const lamp = (x, l, c) => `<g class="sw" style="transform-origin:${x}px 0;animation-delay:-${x % 7 / 3}s"><path d="M${x} 0v${l}" stroke="#f4d58d" stroke-width="2"/><g transform="translate(${x} ${l})"><path d="M-13 0h26l7 14v38l-7 14h-26l-7-14v-38z" fill="${c}"/><path d="M-9 16h18v34h-18z" fill="#ffe9a8"/><path d="M-13 0l13-14 13 14z" fill="#f4d58d"/><path d="M0 66v14" stroke="#f4d58d" stroke-width="3"/></g></g>`;
+const burst = (x, y, c, d) => `<g class="fw" style="animation-delay:${d}s" transform="translate(${x} ${y})">${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<path d="M${Math.cos(a) * 10} ${Math.sin(a) * 10}L${Math.cos(a) * 38} ${Math.sin(a) * 38}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`; }).join('')}</g>`;
+const G = [
+ ['Diwali', `${sky('gD', '#3b0f4f', '#b3410f')}<g class="rg" fill="none" stroke="#ffd166" stroke-opacity=".22" stroke-width="2" stroke-dasharray="6 8"><circle cx="200" cy="300" r="95"/><circle cx="200" cy="300" r="130"/><circle cx="200" cy="300" r="165"/></g>${twk([[40, 70], [360, 60], [320, 130], [70, 150], [250, 40]], '#ffd166')}${ttl('Happy Diwali', 118)}${diya(95, 246, .8)}${diya(200, 252, 1.12)}${diya(305, 246, .8)}${brand}`, 'Happy Diwali from Red Leaf Studio! May your home and your business shine bright this year.'],
+ ['Eid', `${sky('gE', '#04241f', '#0e5a4a')}${twk([[180, 40], [250, 70], [330, 30], [370, 120], [210, 130]])}<g transform="translate(70 0) scale(.85)"><path d="M222 62a68 68 0 1 0 34 112a56 56 0 1 1-34-112z" fill="#f4d58d"/></g>${lamp(44, 52, '#e8602e')}${lamp(98, 18, '#9b5cff')}${lamp(356, 150, '#e8602e')}<path d="M0 262q100-26 200-8t200-6v52H0z" fill="#03201a"/>${ttl('Eid Mubarak', 238)}${brand}`, 'Eid Mubarak from Red Leaf Studio! Wishing you and your family peace, joy and success.'],
+ ['Christmas', `${sky('gC', '#7d0f22', '#2a050c')}${Array.from({ length: 22 }, (_, i) => `<circle class="snow" style="animation-delay:-${(i * 1.7) % 7}s" cx="${(i * 53) % 400}" cy="0" r="${1.5 + i % 3}" fill="#fff" opacity=".8"/>`).join('')}<path d="M0 236q200-30 400 0v64H0z" fill="#fbeff0" opacity=".9"/><path d="M190 196h20v28h-20z" fill="#7a4a2a"/><path d="M200 44l40 56h-19l36 48h-21l42 56H122l42-56h-21l36-48h-19z" fill="#1f8a55"/><path d="M200 44l40 56h-19l36 48h-21l42 56h-78z" fill="#156a40"/><path class="star" d="M200 24l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#ffd166"/><g fill="#ff7a4a"><circle cx="182" cy="114" r="6"/><circle cx="222" cy="140" r="6"/><circle cx="166" cy="180" r="6"/></g><g fill="#ffd166"><circle cx="206" cy="94" r="5"/><circle cx="194" cy="160" r="6"/><circle cx="240" cy="184" r="6"/></g>${ttl('Merry Christmas', 280, 34, '#7d0f22')}${brand}`, 'Merry Christmas from Red Leaf Studio! Wishing you a warm and happy holiday.'],
+ ['New Year', `${sky('gN', '#07071f', '#2a0f4a')}${twk([[30, 200], [380, 210], [120, 40], [350, 150]])}${burst(95, 95, '#ffd166', 0)}${burst(305, 80, '#9b5cff', .8)}${burst(215, 150, '#22c06e', 1.6)}${burst(140, 175, '#e8602e', 2.1)}${ttl('Happy New Year', 238, 40)}${ttl('2027', 278, 30, '#ffd166')}${brand}`, 'Happy New Year from Red Leaf Studio! Here is to a year of growth, together.']
+];
+let gi = 0;
+const gHTML = () => `<span class="day">Yesterday</span><div class="m in gm" id="greet"><div class="gimg" role="img" aria-label="${G[gi][0]} greeting card from Red Leaf Studio"><svg viewBox="0 0 400 300">${G[gi][1]}</svg></div><p>${esc(G[gi][2])}</p><span class="tm">9:00</span></div>`;
+const setG = i => { gi = i; const g = $('greet'); if (g) { g.querySelector('.gimg').setAttribute('aria-label', `${G[i][0]} greeting card from Red Leaf Studio`); g.querySelector('svg').innerHTML = G[i][1]; g.querySelector('p').textContent = G[i][2]; g.classList.remove('swap'); void g.offsetWidth; g.classList.add('swap'); chat.scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }); } [...$('gpick').children].forEach((e, k) => e.setAttribute('aria-pressed', k === i)); };
+$('gpick').innerHTML = G.map((x, i) => `<button type="button" id="g${i}">${x[0]}</button>`).join('');
+[...$('gpick').children].forEach((e, i) => e.onclick = () => setG(i));
+setG(0); chat.innerHTML = gHTML() + '<span class="day">Today</span>';
+
 let run = 0;
 const wait = ms => new Promise(ok => setTimeout(ok, still.matches ? 0 : ms));
 const end = () => { chat.scrollTo({ top: chat.scrollHeight, behavior: still.matches ? 'auto' : 'smooth' }); };
@@ -355,7 +391,7 @@ const typeIn = async (id, text) => { const m = $('wmsg'); m.placeholder = ''; fo
 const nameIn = id => new Promise(ok => { const m = $('wmsg'), s = $('wsend'); m.disabled = s.disabled = false; m.placeholder = 'Type your name'; if (matchMedia('(pointer:fine)').matches) m.focus({ preventScroll: true });
   $('wform').onsubmit = e => { e.preventDefault(); const v = m.value.trim(); if (!v || id !== run) return; m.value = ''; m.disabled = s.disabled = true; m.placeholder = 'Choose an option above'; add('out', v); ok(v); }; });
 const talk = async () => {
-  const id = ++run; $('wform').onsubmit = e => e.preventDefault(); chat.innerHTML = '<span class="day">Today</span>'; $('wmsg').disabled = $('wsend').disabled = true; $('wmsg').value = ''; $('wmsg').placeholder = 'Choose an option above';
+  const id = ++run; $('wform').onsubmit = e => e.preventDefault(); chat.innerHTML = gHTML() + '<span class="day">Today</span>'; $('wmsg').disabled = $('wsend').disabled = true; $('wmsg').value = ''; $('wmsg').placeholder = 'Choose an option above';
   await wait(400); await typeIn(id, 'Hello');
   if (!await bot(id, 'Hi! Welcome to Red Leaf Studio. What can we help you with?')) return;
   const need = await ask(id, Object.keys(FLOW)); const [[k1, q1, o1], [k2, q2, o2]] = FLOW[need];
