@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Red Leaf Studio</title>
-<meta name="claude:search" content="Landing page for a small agency with three services: custom automation of one business task at a time, WhatsApp marketing with a working sample chat that asks for a requirement and sends it on WhatsApp, and websites. A sample website builds itself on screen. Visitors see four sample tasks, a WhatsApp-style chat that opens with a festival greeting from the studio can book a sample ticket with a booking number and QR code, and ends each requirement with a Red Leaf Studio ticket, how the work runs, short answers to common questions, and a form that writes an enquiry. Black background with orange, purple and green glows. It opens with a design-tool cursor drawing a selection box, glowing lines with light running along them, and a small red leaf logo that drops in at the end of the name.">
+<meta name="claude:search" content="Landing page for a small agency with three services: custom automation of one business task at a time, WhatsApp marketing with a working sample chat that asks for a requirement and sends it to the studio, and websites. A sample website builds itself on screen. Visitors see four sample tasks, a WhatsApp-style chat that opens with a festival greeting from the studio can book a sample ticket with a booking number and QR code, and ends each requirement with a Red Leaf Studio ticket, how the work runs, short answers to common questions, and a form that writes an enquiry. Black background with orange, purple and green glows. It opens with a design-tool cursor drawing a selection box, glowing lines with light running along them, and a small red leaf logo that drops in at the end of the name.">
 <meta name="description" content="Three services: custom automation for your daily work, marketing messages for your customers, and your website.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-30 0 260 260'%3E%3Cpath fill='%23f0402c' d='M100 200C88 216 40 214 18 176C-6 132 30 92 66 62C84 47 94 30 100 0C106 30 116 47 134 62C170 92 206 132 182 176C160 214 112 216 100 200Z'/%3E%3Cpath d='M100 60V200C100 225 104 240 116 254' fill='none' stroke='%23a3200f' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -277,7 +277,7 @@ details[open] p{animation:rise .45s ease-out}
     <div class="wah"><span class="av"><svg class="lf" aria-hidden="true"><use href="#leaf"/></svg></span><div><b>Red Leaf Studio</b><small id="wst">online</small></div><button type="button" id="again" class="re">Start again</button></div>
     <div class="wab" id="chat" role="log" aria-live="polite" aria-label="Sample chat"></div>
     <form class="wac" id="wform"><input id="wmsg" maxlength="60" autocomplete="off" aria-label="Message" placeholder="Choose an option above" disabled><button id="wsend" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5 3.01 10 15 12 3.01 14z" fill="currentColor"/></svg></button></form>
-  </div></div><small class="ex">Sample chat. Nothing is sent until you press Send on WhatsApp.</small></div>
+  </div></div><small class="ex">Sample chat. Nothing is sent until you press Send.</small></div>
 </div></section>
 
 <section class="band web" id="websites"><div class="in fgrid">
@@ -322,7 +322,7 @@ details[open] p{animation:rise .45s ease-out}
 /* ====== ADD YOUR DETAILS HERE ====== */
 const AGENCY = {
   name: 'Red Leaf Studio',
-  whatsapp: '917249075009',   // digits only, with country code. For India, start with 91
+  whatsapp: '',   // digits only, with country code. For India, start with 91
   email: 'mohan72495009@gmail.com',
   city: ''
 };
@@ -331,7 +331,9 @@ const $ = id => document.getElementById(id);
 document.querySelectorAll('.brand').forEach(e => e.textContent = AGENCY.name);
 document.title = AGENCY.name;
 $('contact').textContent = [AGENCY.city, AGENCY.email, AGENCY.whatsapp && '+' + AGENCY.whatsapp].filter(Boolean).join('  ·  ');
-const gap = [!AGENCY.email && 'email', !AGENCY.whatsapp && 'WhatsApp number'].filter(Boolean);
+const gap = [!AGENCY.email && 'email'].filter(Boolean);
+const sendTo = (t, subj = 'Free demo request') => AGENCY.whatsapp ? `https://wa.me/${AGENCY.whatsapp}?text=${encodeURIComponent(t)}` : `mailto:${AGENCY.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(t)}`;
+const sendLabel = AGENCY.whatsapp ? 'Send on WhatsApp' : 'Send by email';
 $('warn').hidden = !gap.length; $('warn').textContent = `Preview: the agency’s ${gap.join(' and ')} ${gap.length > 1 ? 'have' : 'has'} not been added yet.`;
 
 /* sample tasks: [button, title, [label, text] x3] */
@@ -425,7 +427,7 @@ const booking = async id => {
   if (!await bot(id, 'Want this for your business? Bookings, tickets and reminders, all on WhatsApp.')) return;
   const ask2 = `Hello! My name is ${name}.\nI tried the ticket booking demo on your website.\nI want bookings and tickets on WhatsApp for my business.\nI would like to see a free demo.`;
   const box = document.createElement('div'); box.className = 'ops';
-  box.innerHTML = `<a target="_blank" rel="noopener" href="https://wa.me/${AGENCY.whatsapp}?text=${encodeURIComponent(ask2)}">Yes, send on WhatsApp</a><button type="button">Start again</button>`;
+  box.innerHTML = `<a target="_blank" rel="noopener" href="${sendTo(ask2)}">Yes, ${sendLabel.toLowerCase()}</a><button type="button">Start again</button>`;
   box.querySelector('button').onclick = talk; chat.append(box); end();
 };
 
@@ -443,9 +445,9 @@ const talk = async () => {
   chat.insertAdjacentHTML('beforeend', `<div class="m in tk"><div class="tkt"><div class="th"><svg class="lf" aria-hidden="true"><use href="#leaf"/></svg><b>Red Leaf Studio</b><span>Requirement ticket</span></div>
     <div class="tb"><div><small>Name</small><b>${esc(name)}</b></div><div><small>Service</small><b>${esc(need)}</b></div><div><small>${esc(k1)}</small><b>${esc(a1)}</b></div><div><small>${esc(k2)}</small><b>${esc(a2)}</b></div></div>
     <div class="tf"><div class="qr">${qr(+no.slice(4))}</div><div><small>Ticket number</small><b class="no">#${no}</b><small>Status: Open</small></div></div></div><span class="tm">${now()}</span></div>`); end();
-  if (!await bot(id, 'Send it to us on WhatsApp, and we will reply with a free demo.')) return;
+  if (!await bot(id, 'Send it to us, and we will reply with a free demo.')) return;
   const box = document.createElement('div'); box.className = 'ops';
-  box.innerHTML = `<a target="_blank" rel="noopener" href="https://wa.me/${AGENCY.whatsapp}?text=${encodeURIComponent(req)}">Send on WhatsApp</a><button type="button">Start again</button>`;
+  box.innerHTML = `<a target="_blank" rel="noopener" href="${sendTo(req)}">${sendLabel}</a><button type="button">Start again</button>`;
   box.querySelector('button').onclick = talk; chat.append(box); end();
 };
 $('again').onclick = talk;
@@ -455,7 +457,7 @@ const seenChat = new IntersectionObserver(es => es.forEach(e => { if (e.isInters
 $('fneed').innerHTML = ['Custom automation', 'Marketing', 'Website', 'More than one', 'Not sure yet'].map(x => `<option>${x}</option>`).join('');
 const compose = () => {
   const n = $('fname').value.trim(), t = `Hello!${n ? ` My name is ${n}.` : ''}${$('ftype').value.trim() ? `\nMy business: ${$('ftype').value.trim()}` : ''}\nI need: ${$('fneed').value}\nI would like to see a free demo.`;
-  $('msg').textContent = t; $('send').href = `https://wa.me/${AGENCY.whatsapp}?text=${encodeURIComponent(t)}`;
+  $('msg').textContent = t; $('send').href = sendTo(t); $('send').hidden = !AGENCY.whatsapp;
   $('mail').href = `mailto:${AGENCY.email}?subject=${encodeURIComponent('Free automation demo')}&body=${encodeURIComponent(t)}`;
 };
 ['fname', 'ftype', 'fneed'].forEach(k => $(k).addEventListener('input', compose));
